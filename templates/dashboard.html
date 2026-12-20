@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h2>Dashboard</h2><p class="text-muted mb-0">Your shop's inventory overview</p></div><a class="btn btn-primary" href="/entry">+ Add purchase / sale</a></div>
+<div class="row g-3 mb-4">
+{% for label,value in [('Products',summary.product_count),('Transactions',summary.transaction_count),('Purchase value',summary.purchase_total|money),('Sales value',summary.sales_total|money)] %}
+<div class="col-md-3"><div class="card p-3"><div class="text-muted">{{ label }}</div><h3 class="mb-0">{{ value }}</h3></div></div>{% endfor %}
+</div>
+<div class="card p-3 mb-4"><h5>Current Inventory</h5><div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Product</th><th>SKU</th><th>Current stock</th><th>Low-stock alert at</th><th>Status</th></tr></thead><tbody>
+{% for p in stock %}<tr><td>{{ p.name }}</td><td>{{ p.sku or '-' }}</td><td>{{ p.current_stock }} {{ p.unit }}</td><td>{{ p.low_stock_level }}</td><td>{% if p.current_stock <= p.low_stock_level %}<span class="low">Low stock</span>{% else %}<span class="text-success">In stock</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No products yet. Add your first product.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card p-3"><h5>Recent Entries</h5><div class="table-responsive"><table class="table">
+<thead><tr><th>Date</th><th>Type</th><th>Product</th><th>Quantity</th><th>Total</th><th>Party</th></tr></thead><tbody>
+{% for t in recent %}<tr><td>{{ t.transaction_date }}</td><td><span class="badge text-bg-{{ 'success' if t.transaction_type=='PURCHASE' else 'primary' }}">{{ t.transaction_type }}</span></td><td>{{ t.product_name }}</td><td>{{ t.quantity }}</td><td>{{ t.total_amount|money }}</td><td>{{ t.party_name or '-' }}</td></tr>
+{% else %}<tr><td colspan="6">No entries recorded yet.</td></tr>{% endfor %}
+</tbody></table></div><a href="/transactions">View all transactions →</a></div>
+{% endblock %}

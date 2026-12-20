@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2 class="mb-3">Products</h2><div class="card p-3 mb-4"><h5>Add a product</h5>
+<form method="post" class="row g-3">
+<div class="col-md-3"><label class="form-label">Product name *</label><input name="name" class="form-control" required></div>
+<div class="col-md-2"><label class="form-label">SKU</label><input name="sku" class="form-control"></div>
+<div class="col-md-2"><label class="form-label">Unit</label><input name="unit" class="form-control" value="pcs" required></div>
+<div class="col-md-2"><label class="form-label">Opening stock</label><input name="opening_stock" type="number" min="0" step="0.01" value="0" class="form-control" required></div>
+<div class="col-md-2"><label class="form-label">Low-stock level</label><input name="low_stock_level" type="number" min="0" step="0.01" value="5" class="form-control" required></div>
+<div class="col-md-1 d-flex align-items-end"><button class="btn btn-primary">Save</button></div></form></div>
+<div class="card p-3"><h5>Product list</h5><div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>SKU</th><th>Unit</th><th>Opening stock</th><th>Current stock</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.sku or '-' }}</td><td>{{ p.unit }}</td><td>{{ p.quantity }}</td><td>{{ p.current_stock }}</td></tr>{% else %}<tr><td colspan="5">No products added.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}
