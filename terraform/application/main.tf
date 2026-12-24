@@ -96,7 +96,7 @@ resource "aws_ecs_service" "app" {
 
   desired_count = var.desired_count
 
-  launch_type    = "FARGATE"
+  launch_type      = "FARGATE"
   platform_version = "LATEST"
 
   health_check_grace_period_seconds = 60

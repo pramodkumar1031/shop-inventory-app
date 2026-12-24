@@ -1,0 +1,21 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.*
+
+# Terraform downloaded providers and working directories
+**/.terraform/*
+
+# Terraform state and plan files
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+
+# Other sensitive files
+*.key
+*_private.pem

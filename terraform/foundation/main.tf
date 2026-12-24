@@ -225,11 +225,11 @@ resource "aws_db_subnet_group" "main" {
 
 # RDS MySQL
 resource "aws_db_instance" "mysql" {
-  identifier          = "${var.project}-mysql"
-  engine              = "mysql"
-  engine_version      = "8.0"
-  instance_class      = var.db_instance_class
-  allocated_storage   = 20
+  identifier            = "${var.project}-mysql"
+  engine                = "mysql"
+  engine_version        = "8.0"
+  instance_class        = var.db_instance_class
+  allocated_storage     = 20
   max_allocated_storage = 50
 
   db_name  = "shop_inventory"
@@ -245,11 +245,11 @@ resource "aws_db_instance" "mysql" {
   # Elastic IP. Move RDS to private subnets for production.
   publicly_accessible = true
 
-  multi_az                  = false
-  storage_encrypted         = true
-  backup_retention_period   = 1
-  deletion_protection       = false
-  skip_final_snapshot       = true
+  multi_az                = false
+  storage_encrypted       = true
+  backup_retention_period = 1
+  deletion_protection     = false
+  skip_final_snapshot     = true
 }
 
 # ALB
